@@ -7,14 +7,14 @@ workers_dev = true
 #    把输出的 id 填到下面
 [[kv_namespaces]]
 binding = "DEEPWORK_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "096cc5e4cc904b26a13285764d4ca73e"
 
 # 2) 创建 D1（聊天消息）：wrangler d1 create deepwork
 #    把输出的 database_id 填到下面；messages 表会在首次请求时自动创建
 [[d1_databases]]
 binding = "DEEPWORK_DB"
 database_name = "deepwork"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "0e19e2e1-c379-412d-8095-d7f185d78526"
 
 [vars]
 # 管理员邮箱（第一次部署会用它创建 UID 100001 的 admin 账号）
