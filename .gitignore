@@ -1,0 +1,67 @@
+# =============================================================================
+# DeepWork 工作台 · dw2 项目 .gitignore
+# 如果 Git 仓库根目录就是 dw2/，这个文件会生效（根目录的 .gitignore 管不到这里）。
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# 本机运行 / 测试数据
+_*/
+tmp*/
+shots/
+server_data/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+deepwork-selftest.log
+deepwork-error.log
+
+# 构建产物
+build/
+dist/
+*.spec
+*.manifest
+*.toc
+setup/payload.zip
+
+# 一次性开发补丁（功能已合并）
+patch_*.py
+
+# Cloudflare / Node
+cloudflare/node_modules/
+cloudflare/.wrangler/
+cloudflare/.dev.vars
+cloudflare/_worker_test.mjs
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# 密钥 / 本地服务端配置
+server_config.json
+**/server_config.json
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

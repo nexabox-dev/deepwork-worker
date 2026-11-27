@@ -1,0 +1,27 @@
+name = "deepwork-server"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# 1) 创建 KV（账号 / 会话 / 验证码 / 社交结构）：wrangler kv namespace create DEEPWORK_KV
+#    把输出的 id 填到下面
+[[kv_namespaces]]
+binding = "DEEPWORK_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# 2) 创建 D1（聊天消息）：wrangler d1 create deepwork
+#    把输出的 database_id 填到下面；messages 表会在首次请求时自动创建
+[[d1_databases]]
+binding = "DEEPWORK_DB"
+database_name = "deepwork"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+# 管理员邮箱（第一次部署会用它创建 UID 100001 的 admin 账号）
+ADMIN_EMAIL = "linyiyang930@gmail.com"
+# 公网使用请改成 false（true 时验证码会出现在 API 返回/日志里，仅本地调试）
+DEBUG = "false"
+
+# Secrets（不要写在这里，用命令设置）：
+#   wrangler secret put ADMIN_TOKEN   # 管理后台 / 管理接口令牌
+#   wrangler secret put BOT_TOKEN     # 机器人后端调用 /api/bot/verify 的令牌
